@@ -1,0 +1,27 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: tokenwise
+      POSTGRES_USER: tokenwise
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tokenwise}
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tokenwise -d tokenwise"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgres://tokenwise:${POSTGRES_PASSWORD:-tokenwise}@postgres:5432/tokenwise
+      BILLING_MONTH: ${BILLING_MONTH:-2026-11}
+      PLATFORM_FEE_USD: ${PLATFORM_FEE_USD:-1200.00}
+      DAYS_IN_MONTH: ${DAYS_IN_MONTH:-30}
+    ports:
+      - "3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
