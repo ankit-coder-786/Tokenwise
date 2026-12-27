@@ -22,5 +22,5 @@ jobs:
           cache-dependency-path: ./web/pnpm-lock.yaml
 
       - run: pnpm install --frozen-lockfile
-      - run: pnpm vitest run
-      - run: pnpm tsc --noEmit
+      - run: npx vitest run
+      - run: npx tsc --noEmit
