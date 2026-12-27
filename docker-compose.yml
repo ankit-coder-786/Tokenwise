@@ -14,7 +14,7 @@ services:
       retries: 10
 
   api:
-    build: .
+    build: ./nest-code
     environment:
       DATABASE_URL: postgres://tokenwise:${POSTGRES_PASSWORD:-tokenwise}@postgres:5432/tokenwise
       BILLING_MONTH: ${BILLING_MONTH:-2026-11}
