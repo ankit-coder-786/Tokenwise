@@ -48,6 +48,6 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
       - run: pnpm tsc --noEmit
-      - run: pnpm test --passWithNoTests
+      - run: pnpm test 
       # Uncomment the line below if your tests in nest-code/test don't require a live Postgres DB
       # - run: pnpm test:e2e
