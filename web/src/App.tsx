@@ -58,7 +58,7 @@ export function App() {
 
   return (
     <div style={{ fontFamily: 'system-ui, sans-serif', maxWidth: 1120, margin: '24px auto', padding: '0 16px' }}>
-      <h1>Tokenwise — AI Token Chargeback</h1>
+      <h1>Tokenwise AI Token Chargeback</h1>
 
       <form onSubmit={onUpload} style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 16, padding: 12, border: '1px solid #ddd' }}>
         {['usage_events', 'price_sheet', 'model_aliases', 'departments', 'projects', 'user_department_history', 'users'].map((field) => (
