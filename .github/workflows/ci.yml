@@ -2,11 +2,12 @@ name: CI
 on: [push]
 
 jobs:
-  test:
+  frontend:
+    name: Frontend (Web)
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: ./web # Change to your frontend/backend folder name
+        working-directory: ./web
 
     steps:
       - uses: actions/checkout@v4
@@ -22,5 +23,31 @@ jobs:
           cache-dependency-path: ./web/pnpm-lock.yaml
 
       - run: pnpm install --frozen-lockfile
-      - run: npx vitest run --passWithNoTests
-      - run: npx tsc --noEmit
+      - run: pnpm vitest run --passWithNoTests
+      - run: pnpm tsc --noEmit
+
+  backend:
+    name: Backend (NestJS)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./nest-code
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+          cache-dependency-path: ./nest-code/pnpm-lock.yaml
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm tsc --noEmit
+      - run: pnpm test --passWithNoTests
+      # Uncomment the line below if your tests in nest-code/test don't require a live Postgres DB
+      # - run: pnpm test:e2e
