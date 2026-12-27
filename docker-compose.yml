@@ -2,9 +2,9 @@ services:
   postgres:
     image: postgres:16-alpine
     environment:
-      POSTGRES_DB: tokenwise
-      POSTGRES_USER: tokenwise
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tokenwise}
+      POSTGRES_DB: ${DATABASE_NAME:-tokenwise}
+      POSTGRES_USER: ${DATABASE_USER:-postgres}
+      POSTGRES_PASSWORD: ${DATABASE_PASS:-postgres}
     ports:
       - "5432:5432"
     healthcheck:
@@ -16,7 +16,6 @@ services:
   api:
     build: ./nest-code
     environment:
-      DATABASE_URL: postgres://tokenwise:${POSTGRES_PASSWORD:-tokenwise}@postgres:5432/tokenwise
       BILLING_MONTH: ${BILLING_MONTH:-2026-11}
       PLATFORM_FEE_USD: ${PLATFORM_FEE_USD:-1200.00}
       DAYS_IN_MONTH: ${DAYS_IN_MONTH:-30}

@@ -1,12 +1,16 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
-import { dataSourceOptions } from './database/data-source.js';
-import {TypeOrmModule} from '@nestjs/typeorm'
 import { TokenwiseModule } from './api/tokenwise/tokenwise.module.js';
+import { ConfigModule } from "@nestjs/config";
+import { DatabaseModule } from './database/database.module.js';
 
 @Module({
-  imports: [TypeOrmModule.forRoot(dataSourceOptions), TokenwiseModule],
+  imports: [
+    TokenwiseModule,
+    ConfigModule.forRoot({isGlobal: true}),
+    DatabaseModule
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
