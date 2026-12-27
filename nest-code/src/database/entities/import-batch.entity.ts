@@ -1,18 +1,17 @@
-import { Column, CreateDateColumn, Entity, PrimaryColumn } from "typeorm";
+// database/entities/import-batch.entity.ts
+import { Column, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm';
 
-@Entity()
-export class ImportBatch {
-    @PrimaryColumn('uuid')
-    id: string;
+@Entity('import_batches')
+export class ImportBatchEntity {
+  @PrimaryGeneratedColumn('uuid')
+  id!: string;
 
-    @Column({unique: true})
-    billingMount: string;
+  @Column({ type: 'text', unique: true })
+  billing_month!: string;
 
-    @CreateDateColumn({
-        type: "timestamptz"
-    })
-    importedAt: Date;
+  @Column({ type: 'jsonb' })
+  summary_json!: Record<string, unknown>;
 
-    @Column({type: "jsonb"})
-    summaryJson: Record<string, any>
+  @UpdateDateColumn({ type: 'timestamptz' })
+  imported_at!: Date;
 }
