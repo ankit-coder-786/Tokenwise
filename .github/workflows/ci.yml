@@ -5,9 +5,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9 # Or remove this line if you have "packageManager": "pnpm@..." in package.json
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: pnpm ci
-      - run: npx vitest run
-      - run: npx tsc --noEmit
+          cache: 'pnpm'
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm vitest run
+      - run: pnpm tsc --noEmit
