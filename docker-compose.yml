@@ -16,6 +16,11 @@ services:
   api:
     build: ./nest-code
     environment:
+      DATABASE_HOST: postgres
+      DATABASE_PORT: "5432"
+      DATABASE_USER: ${DATABASE_USER:-postgres}
+      DATABASE_PASS: ${DATABASE_PASS:-postgres}
+      DATABASE_NAME: ${DATABASE_NAME:-tokenwise}
       BILLING_MONTH: ${BILLING_MONTH:-2026-11}
       PLATFORM_FEE_USD: ${PLATFORM_FEE_USD:-1200.00}
       DAYS_IN_MONTH: ${DAYS_IN_MONTH:-30}
@@ -31,6 +36,6 @@ services:
       args:
         VITE_API_URL: ${VITE_API_URL:-http://localhost:3000/api}
     ports:
-      - "5173:80"
+      - "4173:4173"
     depends_on:
       - api

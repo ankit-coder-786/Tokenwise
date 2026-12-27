@@ -1,13 +1,15 @@
-FROM node:22-alpine AS builder
+FROM node:22-alpine
 WORKDIR /app
-COPY package*.json ./
-RUN npm ci
+
+RUN corepack enable && corepack prepare pnpm@latest --activate
+
+COPY package.json pnpm-lock.yaml* ./
+RUN pnpm install --frozen-lockfile || pnpm install --no-frozen-lockfile
+
 COPY . .
 ARG VITE_API_URL=http://localhost:3000/api
 ENV VITE_API_URL=$VITE_API_URL
-RUN npm run build
+RUN pnpm run build
 
-FROM nginx:alpine
-COPY --from=builder /app/dist /usr/share/nginx/html
-EXPOSE 80
-CMD ["nginx", "-g", "daemon off;"]
+EXPOSE 4173
+CMD ["pnpm", "preview", "--host", "0.0.0.0", "--port", "4173"]
