@@ -5,7 +5,7 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 
-COPY tsconfig.json ./
+COPY tsconfig.json nest-cli.json ./
 COPY src ./src
 COPY database ./database
 RUN npm run build
@@ -22,4 +22,4 @@ COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/database ./database
 
 EXPOSE 3000
-CMD ["sh", "-c", "npx typeorm migration:run -d dist/src/database/data-source.js && node dist/src/main.js"]
+CMD ["sh", "-c", "npx typeorm migration:run -d dist/database/data-source.js && exec node dist/main.js"]
