@@ -209,10 +209,7 @@ export function runTokenwiseEngine(input: EngineInput) {
   const costByUser = new Map<string, Decimal>();
 
   // Granular breakdown per department (including 'UNALLOCATED') for drilldowns
-  const deptBreakdown = new Map<
-    string,
-    { byUser: Map<string, Decimal>; byModel: Map<string, Decimal>; daily: Record<string, Decimal> }
-  >();
+  const deptBreakdown = new Map<string,{ byUser: Map<string, Decimal>; byModel: Map<string, Decimal>; daily: Record<string, Decimal> }>();
   const ensureDeptBreakdown = (code: string) => {
     let b = deptBreakdown.get(code);
     if (!b) {
